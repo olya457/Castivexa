@@ -14,6 +14,14 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
     _ application: UIApplication,
     didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]? = nil
   ) -> Bool {
+    // Force English throughout the app, including Apple Maps labels.
+    // Persist immediately so the setting is applied from the next launch on
+    // (MapKit resolves its language at process start).
+    if UserDefaults.standard.stringArray(forKey: "AppleLanguages")?.first != "en" {
+      UserDefaults.standard.set(["en"], forKey: "AppleLanguages")
+      UserDefaults.standard.synchronize()
+    }
+
     let delegate = ReactNativeDelegate()
     let factory = RCTReactNativeFactory(delegate: delegate)
     delegate.dependencyProvider = RCTAppDependencyProvider()
